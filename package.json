@@ -1,0 +1,1 @@
+{"name":"sijanghannun","version":"0.1.0","private":true,"description":"Photo-based Korean traditional market walkthrough demo","scripts":{"check":"node --check dist/app.js","dev":""}}

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#244e42"><meta name="description" content="사진으로 시장 골목을 걷고 매대와 상품을 둘러보는 시장한눈 샘플 체험"><title>시장한눈 · 오늘의 시장을 걷다</title><link rel="stylesheet" href="./style.css"></head>
+<body>
+<header class="header"><a class="brand" href="./" aria-label="시장한눈 처음으로"><span class="brand-mark">▤</span>시장한눈<span class="brand-dot">.</span></a><nav aria-label="주 메뉴"><button class="nav active" id="walkTab">시장 둘러보기</button><button class="nav" id="savedTab">단골 가게 <span id="savedCount">0</span></button></nav><button class="bag-button" id="bagButton">장보기 목록 <span id="bagCount">0</span></button></header>
+<main>
+<div class="breadcrumb">우리 동네 시장 <span>›</span> 한눈시장 <span class="sample-tag">샘플 체험</span></div>
+<section class="intro"><div><div class="eyebrow">A LITTLE WALK, A FRESH DISCOVERY</div><h1>오늘의 시장을 <em>걸어보세요.</em></h1><p>골목 구석구석, 매대 위 싱싱한 발견. 둘러보고 장보러 가요.</p></div><button id="guideButton" class="outline">둘러보기 안내 ↗</button></section>
+<div class="workspace">
+<section class="walk-panel" aria-label="가상 시장 골목">
+<div class="panel-top"><div><span class="live-dot"></span><strong>한눈시장</strong><span class="muted">중앙 골목</span></div><button id="mapButton" class="text-button">골목 지도 ↗</button></div>
+<div id="viewer" class="viewer" tabindex="0" role="region" aria-label="골목 사진. 좌우 드래그로 둘러보고 아래 이동 버튼으로 전진하세요"><img id="fallback" src="./assets/alley-1.webp" alt="좌우에 채소와 과일 매대가 있는 가상의 시장 골목"><canvas id="scene" aria-hidden="true"></canvas><div class="viewer-vignette"></div>
+<div class="viewer-top"><span class="glass-pill">사진으로 걷는 시장</span><button id="fullscreenButton" class="icon-button glass" aria-label="골목 크게 보기">⛶</button></div>
+<button class="store-pin pin-left" id="leftPin"><span class="pin-dot">＋</span><span><small>왼쪽 가게</small><strong>싱싱채소</strong></span><b>↗</b></button>
+<button class="store-pin pin-right" id="rightPin"><span class="pin-dot">＋</span><span><small>오른쪽 가게</small><strong>햇살과일</strong></span><b>↗</b></button>
+<div class="walk-position"><span id="positionLabel">01</span><i>/</i>03 <small id="positionName">시장 입구</small></div>
+<div class="walk-controls"><button id="prevButton" aria-label="이전 지점">←</button><div><span id="stepLabel">시장 입구</span><small>골목을 따라 이동해보세요</small></div><button id="nextButton" aria-label="다음 지점">→</button></div>
+</div>
+<div class="photo-strip"><div class="strip-title"><span class="tiny-label">WALK THROUGH</span><strong>골목의 순간들</strong></div><div class="steps" id="steps"></div><span class="drag-hint">↔ 드래그로 둘러보기</span></div>
+<div class="sample-note"><span>ⓘ</span><p>AI로 만든 가상 시장 사진과 예시 가격입니다. 실제 점포·오늘의 시세·재고 정보가 아닙니다.</p></div>
+</section>
+<aside class="shops-panel"><div class="shops-heading"><div><span class="tiny-label">FIND YOUR FAVORITE</span><h2 id="shopHeading">골목 옆 가게들 <span>3</span></h2></div><span class="leaf">✳</span></div><label class="search"><span>⌕</span><input id="search" type="search" placeholder="가게나 상품을 찾아보세요" aria-label="가게 또는 상품 검색"><kbd>/</kbd></label><div class="categories" id="categories"><button class="selected" data-category="전체">전체</button><button data-category="채소">채소</button><button data-category="과일">과일</button><button data-category="반찬">반찬</button></div><div id="shopList" class="shop-list"></div><div class="aside-footer"><span>작은 골목에서 만나는,</span><strong>우리 동네의 좋은 것들.</strong><span>LOCAL FINDS, EVERYDAY JOY</span></div></aside>
+</div>
+<footer><span>시장한눈 · 동네의 발견을 잇다</span><span>사진 기반 골목 탐색 · DEMO 01</span></footer>
+</main>
+<dialog id="shopDialog" class="shop-dialog"><div class="dialog-header"><div><span class="tiny-label">STORE & DISPLAY</span><h2 id="detailName"></h2></div><button class="close" data-close aria-label="점포 닫기">×</button></div><div class="detail-layout"><div class="detail-photo"><div class="photo-tabs"><button id="frontTab" class="selected">상점 정면</button><button id="displayTab">매대 살펴보기</button></div><div class="detail-image-wrap"><img id="detailImage" alt=""><div id="productPins"></div><button id="zoomButton" class="icon-button zoom-button" aria-label="사진 확대">⛶</button></div><p id="photoCaption"></p></div><div class="detail-info"><p id="detailDescription"></p><div class="detail-meta"><span id="detailLocation"></span><span>가격·재고: 예시</span></div><button id="favoriteButton" class="outline favorite-button"></button><h3>매대에서 만나는 상품 <small>예시 가격</small></h3><div id="productList"></div><p class="detail-disclaimer">실제 주문·결제는 진행되지 않습니다. 목록에 담은 상품은 이 기기에 저장됩니다.</p></div></div></dialog>
+<dialog id="zoomDialog" class="zoom-dialog"><div class="zoom-toolbar"><span>매대 사진 확대 · 스크롤하여 살펴보세요</span><div><button id="zoomOut" aria-label="축소">−</button><button id="zoomIn" aria-label="확대">＋</button><button class="close" data-close aria-label="확대 사진 닫기">×</button></div></div><div class="zoom-scroll"><img id="zoomImage" alt="확대한 매대 사진"></div></dialog>
+<dialog id="bagDialog" class="bag-dialog"><div class="dialog-header"><div><span class="tiny-label">MY SHOPPING LIST</span><h2>나의 장보기 목록</h2></div><button class="close" data-close aria-label="장보기 목록 닫기">×</button></div><p class="bag-subtitle">둘러보며 발견한 상품을 모아보세요.</p><div id="bagItems"></div><div id="bagTotal" class="bag-total"></div><div class="bag-actions"><button id="copyBag" class="primary">목록 복사</button><button id="clearBag" class="outline">전체 비우기</button></div><p class="detail-disclaimer">샘플 가격으로 계산한 참고 금액입니다. 주문·예약 기능이 아닙니다.</p></dialog>
+<dialog id="infoDialog" class="info-dialog"><div class="dialog-header"><h2 id="infoTitle"></h2><button class="close" data-close aria-label="안내 닫기">×</button></div><div id="infoContent"></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div><script type="module" src="./app.js"></script>
+</body></html>
